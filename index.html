@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>We've got your brief!</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f0ff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 48px 40px;
+      max-width: 640px;
+      width: 100%;
+      box-shadow: 0 4px 24px rgba(2,2,255,0.10);
+    }
+
+    .logo {
+      display: block;
+      max-height: 60px;
+      max-width: 180px;
+      width: 100%;
+      margin: 0 auto 12px;
+    }
+
+    .slogan {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .slogan span:first-child { color: #0202ff; }
+    .slogan span:last-child { color: #ff3232; }
+
+    h1 {
+      font-size: 22px;
+      color: #1a1a2e;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #0202ff;
+      margin: 28px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #ff3232;
+    }
+
+    .field { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    label span {
+      font-weight: 400;
+      color: #999;
+      font-size: 12px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #222;
+      outline: none;
+      transition: border 0.2s;
+      background: #fafafa;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #0202ff;
+      background: #fff;
+    }
+
+    textarea { resize: vertical; min-height: 90px; }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .checkbox-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 400;
+      font-size: 13px;
+      color: #444;
+      cursor: pointer;
+      padding: 8px 12px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 8px;
+      transition: all 0.15s;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: auto;
+      padding: 0;
+      accent-color: #ff3232;
+    }
+
+    .checkbox-group label:has(input:checked) {
+      border-color: #ff3232;
+      background: #fff5f5;
+      color: #ff3232;
+      font-weight: 600;
+    }
+
+    .conditional-field {
+      display: none;
+      margin-top: 10px;
+      padding: 14px;
+      background: #f0f0ff;
+      border: 1.5px dashed #0202ff;
+      border-radius: 8px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .conditional-field.visible { display: block; }
+
+    .conditional-field label {
+      font-size: 12px;
+      color: #0202ff;
+      margin-bottom: 8px;
+    }
+
+    input[type="file"] {
+      padding: 6px 10px;
+      font-size: 13px;
+      background: #fff;
+      border: 1.5px solid #c0c0ff;
+      cursor: pointer;
+    }
+
+    input[type="file"]:hover { border-color: #0202ff; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slider-wrapper {
+      padding: 16px;
+      background: #f9f9ff;
+      border: 1.5px solid #e0e0ff;
+      border-radius: 10px;
+    }
+
+    .slider-display {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .slider-amount {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0202ff;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .slider-amount.enterprise-label {
+      color: #ff3232;
+      font-size: 20px;
+    }
+
+    .slider-note {
+      font-size: 11px;
+      color: #999;
+      margin-top: 2px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(to right, #0202ff 0%, #0202ff 50%, #e0e0e0 50%, #e0e0e0 100%);
+      outline: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid #0202ff;
+      box-shadow: 0 2px 6px rgba(2,2,255,0.25);
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.1s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      border-color: #ff3232;
+    }
+
+    input[type="range"].enterprise::-webkit-slider-thumb {
+      border-color: #ff3232;
+    }
+
+    input[type="range"].enterprise {
+      background: linear-gradient(to right, #ff3232 0%, #ff3232 100%) !important;
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    .captcha-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      background: #f9f9f9;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .captcha-box .question {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      white-space: nowrap;
+    }
+
+    .captcha-box input {
+      width: 70px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 8px;
+    }
+
+    .captcha-box .hint {
+      font-size: 12px;
+      color: #999;
+    }
+
+    .captcha-error {
+      display: none;
+      color: #ff3232;
+      font-size: 12px;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .honeypot { display: none; }
+
+    button {
+      margin-top: 32px;
+      width: 100%;
+      padding: 14px;
+      background: #0202ff;
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    button:hover { background: #0000cc; }
+
+    .success {
+      display: none;
+      text-align: center;
+      padding: 32px 20px;
+    }
+
+    .success h2 {
+      font-size: 22px;
+      color: #1a1a2e;
+      margin: 20px 0 10px;
+    }
+
+    .success p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .reset-btn {
+      margin-top: 24px;
+      width: auto !important;
+      padding: 12px 28px !important;
+      font-size: 14px !important;
+      display: inline-block;
+    }
+
+    @keyframes circle { to { stroke-dashoffset: 0; } }
+    @keyframes check { to { stroke-dashoffset: 0; } }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <img src="logo.png" alt="Logo" class="logo" onerror="this.style.display='none'" />
+
+    <div class="slogan">
+      <span>engineer </span><span>everything</span>
+    </div>
+
+    <h1>Your Website Starts Here</h1>
+
+    <form id="intakeForm" name="client-brief" netlify netlify-honeypot="bot-field" enctype="multipart/form-data">
+      <input type="hidden" name="form-name" value="client-brief" />
+      <input type="hidden" name="budget" id="budgetValue" value="GHS 50,000" />
+
+      <div class="honeypot">
+        <label>Don't fill this out: <input name="bot-field" /></label>
+      </div>
+
+      <div class="section-label">Your Details</div>
+
+      <div class="row">
+        <div class="field">
+          <label>First Name *</label>
+          <input type="text" name="firstName" required placeholder="John" />
+        </div>
+        <div class="field">
+          <label>Last Name *</label>
+          <input type="text" name="lastName" required placeholder="Mensah" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Email Address *</label>
+        <input type="email" name="email" required placeholder="john@company.com" />
+      </div>
+
+      <div class="field">
+        <label>Phone Number</label>
+        <input type="tel" name="phone" placeholder="+233 XX XXX XXXX" />
+      </div>
+
+      <div class="section-label">About Your Business</div>
+
+      <div class="field">
+        <label>Business / Company Name *</label>
+        <input type="text" name="company" required placeholder="Acme Ltd." />
+      </div>
+
+      <div class="field">
+        <label>Industry / Type of Business *</label>
+        <input type="text" name="industry" required placeholder="e.g. Fashion retail, Food distribution, Law firm..." />
+      </div>
+
+      <div class="field">
+        <label>Briefly describe what your business does *</label>
+        <textarea name="businessDesc" required placeholder="What do you sell or offer? Who are your customers?"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Do you have an existing website? <span>(if yes, paste the URL)</span></label>
+        <input type="text" name="existingWebsite" placeholder="https://yoursite.com  or  No" />
+      </div>
+
+      <div class="section-label">Website Goals</div>
+
+      <div class="field">
+        <label>What is the main goal of your new website? *</label>
+        <select name="mainGoal" required>
+          <option value="">— Select one —</option>
+          <option>Get more leads / enquiries</option>
+          <option>Sell products online (e-commerce)</option>
+          <option>Build brand awareness</option>
+          <option>Showcase a portfolio or services</option>
+          <option>Provide information to customers</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>What pages do you need? <span>(select all that apply)</span></label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="pages" value="Home" /> Home</label>
+          <label><input type="checkbox" name="pages" value="About" /> About</label>
+          <label><input type="checkbox" name="pages" value="Services" /> Services</label>
+          <label><input type="checkbox" name="pages" value="Portfolio/Gallery" /> Portfolio / Gallery</label>
+          <label><input type="checkbox" name="pages" value="Shop/E-commerce" /> Shop / E-commerce</label>
+          <label><input type="checkbox" name="pages" value="Blog" /> Blog</label>
+          <label><input type="checkbox" name="pages" value="Contact" /> Contact</label>
+          <label><input type="checkbox" name="pages" value="Not sure" /> Not sure</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Any websites you like the look or feel of? <span>(share links or describe)</span></label>
+        <textarea name="inspiration" placeholder="e.g. apple.com — clean and minimal. I want something modern and professional."></textarea>
+      </div>
+
+      <div class="section-label">Content & Assets</div>
+
+      <div class="field">
+        <label>Do you have a logo? *</label>
+        <select name="hasLogo" id="hasLogo" required>
+          <option value="">— Select one —</option>
+          <option value="yes-ready">Yes, I have a logo ready</option>
+          <option value="yes-update">Yes but it needs updating</option>
+          <option value="no">No, I need one designed</option>
+        </select>
+        <div class="conditional-field" id="logoUpload">
+          <label>Upload your logo <span>(PNG, JPG or SVG)</span></label>
+          <input type="file" name="logoFile" accept=".png,.jpg,.jpeg,.svg" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Do you have photos or images for the website? *</label>
+        <select name="hasPhotos" id="hasPhotos" required>
+          <option value="">— Select one —</option>
+          <option value="yes-pro">Yes, I have professional photos</option>
+          <option value="yes-basic">I have some photos (phone/basic quality)</option>
+          <option value="no">No, I need stock images or a photoshoot</option>
+        </select>
+        <div class="conditional-field" id="photosUpload">
+          <label>Upload a sample photo <span>(optional — just one to give us an idea)</span></label>
+          <input type="file" name="samplePhoto" accept=".png,.jpg,.jpeg" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Will you write the text/copy yourself or do you need help? *</label>
+        <select name="copywriting" required>
+          <option value="">— Select one —</option>
+          <option>I will write it myself</option>
+          <option>I need help writing it</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+
+      <div class="section-label">Timeline & Budget</div>
+
+      <div class="field">
+        <label>When do you need the website ready? *</label>
+        <select name="timeline" required>
+          <option value="">— Select one —</option>
+          <option>As soon as possible (under 2 weeks)</option>
+          <option>Within a month</option>
+          <option>1–3 months</option>
+          <option>No strict deadline</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>What is your approximate budget? <span>(optional — drag to set)</span></label>
+        <div class="slider-wrapper">
+          <div class="slider-display">
+            <span class="slider-amount" id="sliderDisplay">GHS 50,000</span>
+            <span class="slider-note" id="sliderNote">Drag the slider to set your budget</span>
+          </div>
+          <input type="range" id="budgetSlider" min="0" max="21" value="10" step="1" />
+          <div class="slider-labels">
+            <span>GHS 1,000</span>
+            <span>GHS 500,000+</span>
+          </div>
+        </div>
+        <div class="conditional-field" id="enterpriseBudget">
+          <label>Tell us more about the project scope <span>(size, features, integrations expected)</span></label>
+          <textarea name="enterpriseScope" placeholder="e.g. Multi-branch platform, ERP integration, 10,000+ users, custom dashboards..."></textarea>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Anything else you'd like us to know?</label>
+        <textarea name="extra" placeholder="Any specific features, concerns, or questions for us..."></textarea>
+      </div>
+
+      <div class="section-label">Quick Check</div>
+      <div class="field">
+        <div class="captcha-box">
+          <span class="question" id="captchaQuestion"></span>
+          <input type="text" id="captchaAnswer" placeholder="?" maxlength="3" autocomplete="off" />
+          <span class="hint">Prove you're human 😊</span>
+        </div>
+        <div class="captcha-error" id="captchaError">❌ Wrong answer — please try again.</div>
+      </div>
+
+      <button type="submit">Submit Brief →</button>
+    </form>
+
+    <div class="success" id="successMsg">
+      <svg viewBox="0 0 52 52" style="width:70px;height:70px;">
+        <circle cx="26" cy="26" r="25" fill="none" stroke="#0202ff" stroke-width="2"
+          stroke-dasharray="157" stroke-dashoffset="157"
+          style="animation: circle 0.6s ease forwards;">
+        </circle>
+        <path fill="none" stroke="#ff3232" stroke-width="3" stroke-linecap="round"
+          d="M14 27 l8 8 l16 -16"
+          stroke-dasharray="40" stroke-dashoffset="40"
+          style="animation: check 0.4s ease 0.6s forwards;">
+        </path>
+      </svg>
+      <h2>You're all set! 🎉</h2>
+      <p>Exciting things are coming. Our team will review everything and reach out within <strong>1–2 business days</strong> to kick things off.</p>
+      <button class="reset-btn" onclick="resetForm()">Submit Another Brief →</button>
+    </div>
+
+  </div>
+
+  <script>
+    function resetForm() {
+      document.getElementById('intakeForm').reset();
+      document.getElementById('intakeForm').style.display = 'block';
+      document.getElementById('successMsg').style.display = 'none';
+      document.getElementById('logoUpload').classList.remove('visible');
+      document.getElementById('photosUpload').classList.remove('visible');
+      document.getElementById('enterpriseBudget').classList.remove('visible');
+      generateCaptcha();
+      updateSlider();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const steps = [
+      'GHS 1,000', 'GHS 2,500', 'GHS 5,000', 'GHS 7,500',
+      'GHS 10,000', 'GHS 15,000', 'GHS 20,000', 'GHS 25,000',
+      'GHS 30,000', 'GHS 40,000', 'GHS 50,000', 'GHS 60,000',
+      'GHS 75,000', 'GHS 100,000', 'GHS 125,000', 'GHS 150,000',
+      'GHS 200,000', 'GHS 250,000', 'GHS 350,000', 'GHS 500,000',
+      'GHS 500,000', 'Enterprise / GHS 500,000+'
+    ];
+
+    const slider = document.getElementById('budgetSlider');
+    const display = document.getElementById('sliderDisplay');
+    const note = document.getElementById('sliderNote');
+    const budgetValue = document.getElementById('budgetValue');
+    const enterpriseBox = document.getElementById('enterpriseBudget');
+
+    function updateSlider() {
+      const val = parseInt(slider.value);
+      const isEnterprise = val === 21;
+      const label = steps[val];
+      display.textContent = label;
+      budgetValue.value = label;
+      if (isEnterprise) {
+        display.className = 'slider-amount enterprise-label';
+        note.textContent = "Let's talk — we'll tailor a solution for you.";
+        slider.className = 'enterprise';
+        enterpriseBox.classList.add('visible');
+      } else {
+        display.className = 'slider-amount';
+        note.textContent = 'Drag the slider to set your budget';
+        slider.className = '';
+        enterpriseBox.classList.remove('visible');
+        const percent = (val / 21) * 100;
+        slider.style.background = `linear-gradient(to right, #0202ff ${percent}%, #e0e0e0 ${percent}%)`;
+      }
+    }
+
+    slider.addEventListener('input', updateSlider);
+    updateSlider();
+
+    document.getElementById('hasLogo').addEventListener('change', function() {
+      document.getElementById('logoUpload').classList.toggle('visible', this.value === 'yes-ready' || this.value === 'yes-update');
+    });
+
+    document.getElementById('hasPhotos').addEventListener('change', function() {
+      document.getElementById('photosUpload').classList.toggle('visible', this.value === 'yes-pro' || this.value === 'yes-basic');
+    });
+
+    let captchaCorrect = 0;
+
+    function generateCaptcha() {
+      const a = Math.floor(Math.random() * 10) + 1;
+      const b = Math.floor(Math.random() * 10) + 1;
+      captchaCorrect = a + b;
+      document.getElementById('captchaQuestion').textContent = `What is ${a} + ${b} =`;
+    }
+
+    generateCaptcha();
+
+    document.getElementById('intakeForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const answer = parseInt(document.getElementById('captchaAnswer').value);
+      const errorEl = document.getElementById('captchaError');
+      if (answer !== captchaCorrect) {
+        errorEl.style.display = 'block';
+        generateCaptcha();
+        document.getElementById('captchaAnswer').value = '';
+        return;
+      }
+      errorEl.style.display = 'none';
+      const form = document.getElementById('intakeForm');
+      const data = new FormData(form);
+      fetch('/', {
+        method: 'POST',
+        body: data
+      })
+      .then(() => {
+        form.style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      })
+      .catch(() => {
+        alert('Something went wrong. Please try again.');
+      });
+    });
+  </script>
+</body>
+</html>
